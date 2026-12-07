@@ -4,7 +4,7 @@ from django.db import models
 
 
 class Room(models.Model):
-    name = models.CharField(max_length=100)
+    name = models.CharField(max_length=100, unique=True)
     players_count = models.PositiveSmallIntegerField(default=0)
     creation_datetime = models.DateTimeField(auto_now_add=True, null=True)
     round = models.PositiveIntegerField(default=0)
@@ -12,6 +12,8 @@ class Room(models.Model):
     start_game = models.BooleanField(default=False)
     count_doubles = models.PositiveSmallIntegerField(default=0)
     count_deals = models.PositiveSmallIntegerField(default=0)
+    game_state = models.JSONField(default=dict, blank=True)
+    version = models.PositiveIntegerField(default=0)
 
     def __str__(self):
         return self.name
@@ -51,4 +53,3 @@ class Cell(models.Model):
     pos = models.PositiveIntegerField(default=0)
     color = models.PositiveIntegerField(default=0, null=True)
     pawn_rounds_remaining = models.PositiveIntegerField(default=0)
-

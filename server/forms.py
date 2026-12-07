@@ -7,6 +7,17 @@ User = get_user_model()
 
 
 class RoomCreateForm(forms.ModelForm):
+    name = forms.CharField(label="Название", max_length=100)
+    players_count = forms.IntegerField(label="Количество игроков", min_value=2, max_value=5, initial=2)
+
+    def clean_name(self):
+        name = self.cleaned_data["name"]
+        if "/" in name or "\\" in name or name in {".", ".."}:
+            raise forms.ValidationError("Укажите название без косых черт.")
+        if name in {"bankrupt", "buy_company", "build", "sell", "pay_rent", "pawn", "unpawn", "end_round", "deal"}:
+            raise forms.ValidationError("Это название зарезервировано.")
+        return name
+
     class Meta:
         model = Room
         fields = ['name', 'players_count']

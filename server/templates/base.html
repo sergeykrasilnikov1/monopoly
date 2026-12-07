@@ -1,0 +1,32 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#161e24">
+  <title>{% block title %}Govnopoly{% endblock %}</title>
+  <link rel="icon" href="{% static 'front/images/favicon-32x32.png' %}">
+  <link rel="stylesheet" href="{% static 'front/css/style.css' %}?v=7">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{% url 'index' %}">Govnopoly</a>
+    <nav aria-label="Аккаунт">
+      {% if user.is_authenticated %}
+        <a href="{% url 'profile_update' %}">{{ user.username }}</a>
+        {% if request.resolver_match.url_name == "index" %}
+        <form action="{% url 'logout' %}" method="post">
+          {% csrf_token %}
+          <button type="submit" class="secondary">Выйти</button>
+        </form>
+        {% endif %}
+      {% else %}
+        <a href="{% url 'login' %}">Войти</a>
+        <a href="{% url 'register' %}">Регистрация</a>
+      {% endif %}
+    </nav>
+  </header>
+  {% block content %}{% endblock %}
+</body>
+</html>

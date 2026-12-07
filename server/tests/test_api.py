@@ -1,68 +1,46 @@
-from rest_framework.test import APITestCase
 from django.urls import reverse
-from django.contrib.auth import get_user_model
-from server.models import Room, Cell
-from rest_framework import status
+from rest_framework.test import APITestCase
 
-User = get_user_model()
+from server.models import Cell, Room, User
 
 
-class PlayerViewSetTest(APITestCase):
+class ApiTests(APITestCase):
     def setUp(self):
-        self.user = User.objects.create_user(username='testuser', password='12345')
-        self.client.login(username='testuser', password='12345')
+        self.player = User.objects.create_user(username="test.user")
+        self.other = User.objects.create_user(username="outside")
+        self.room = Room.objects.create(name="test room", players_count=2)
+        self.client.force_login(self.player)
 
-    def test_update_player(self):
-        url = reverse('player-detail', kwargs={'username': self.user.username})
-        data = {'first_name': 'UpdatedName'}
-        response = self.client.patch(url, data, format='json')
-        self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.user.refresh_from_db()
-        self.assertEqual(self.user.first_name, 'UpdatedName')
+    def test_api_allows_own_profile_changes_without_exposing_credentials_or_game_writes(self):
+        response = self.client.patch(
+            reverse("player-detail", args=[self.player.username]),
+            {"first_name": "Updated", "active": 100000, "is_superuser": True},
+            format="json",
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertNotIn("password", response.data)
+        self.player.refresh_from_db()
+        self.assertEqual(self.player.first_name, "Updated")
+        self.assertEqual(self.player.active, 20000)
+        self.assertFalse(self.player.is_superuser)
+        self.assertEqual(self.client.get(reverse("player-detail", args=[self.other.username])).status_code, 404)
 
+    def test_room_and_cells_are_read_only(self):
+        room_url = reverse("room-detail", args=[self.room.name])
+        self.assertEqual(self.client.patch(room_url, {"players_count": 3}, format="json").status_code, 405)
+        cell = Cell.objects.create(name="cell1", room=self.room, buy_cost=100, pos=1)
+        cell_url = reverse("cell-detail", args=[cell.pk])
+        self.assertEqual(self.client.patch(cell_url, {"buy_cost": 1}, format="json").status_code, 405)
+        self.assertEqual(self.client.get(cell_url).data["name"], "cell1")
 
-class RoomViewSetTest(APITestCase):
-    def setUp(self):
-        self.user = User.objects.create_user(username='testuser', password='12345')
-        self.room = Room.objects.create(name="test_room")
-        self.client.login(username='testuser', password='12345')
-
-    def test_update_room(self):
-        url = reverse('room-detail', kwargs={'name': self.room.name})
-        data = {'players_count': 3}
-        response = self.client.patch(url, data, format='json')
-        self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.room.refresh_from_db()
-        self.assertEqual(self.room.players_count, 3)
-
-
-class CellViewSetTest(APITestCase):
-    def setUp(self):
-        self.room = Room.objects.create(name="test_room")
-        self.cell = Cell.objects.create(name='cell1', room=self.room, buy_cost=100, pos=1)
-
-    def test_get_cell(self):
-        url = reverse('cell-detail', kwargs={'pk': self.cell.pk})
-        response = self.client.get(url)
-        self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.assertEqual(response.data['name'], 'cell1')
-
-
-class BuyCompanyTest(APITestCase):
-
-    def setUp(self):
-        self.user = User.objects.create_user(username='testuser', password='12345')
-        self.room = Room.objects.create(name="test_room")
-        self.cell = Cell.objects.create(name='cell1', room=self.room, buy_cost=100, pos=1)
-        self.client.login(username='testuser', password='12345')
-
-    def test_buy_company(self):
-        url = reverse('buy_company')
-        data = {
-            'room_name': self.room.name,
-            'cell': self.cell.pos,
-        }
-        response = self.client.post(url, data, format='json')
-        self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.cell.refresh_from_db()
-        self.assertEqual(self.cell.owner, self.user)
+    def test_create_room_validates_capacity_and_builds_board(self):
+        url = reverse("create_room")
+        for count in (1, 6):
+            response = self.client.post(url, {"name": "Новая партия", "players_count": count})
+            self.assertIn("players_count", response.context["form"].errors)
+        self.assertFalse(Room.objects.filter(name="Новая партия").exists())
+        response = self.client.post(url, {"name": "Новая партия", "players_count": 5})
+        self.assertRedirects(response, reverse("room", args=["Новая партия"]))
+        room = Room.objects.get(name="Новая партия")
+        self.assertEqual(room.cell_set.count(), 40)
+        self.assertEqual(room.cell_set.get(pos=2).buy_cost, 0)

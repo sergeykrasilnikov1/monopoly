@@ -39,7 +39,7 @@ class UserRegistrationViewTest(TestCase):
     def setUp(self):
         self.client = Client()
 
-    def test_registration_view(self):
+    def test_registration_signs_in_and_redirects_to_lobby(self):
         response = self.client.post(reverse('register'), {
             'username': 'newuser',
             'email': "test@bk.ru",
