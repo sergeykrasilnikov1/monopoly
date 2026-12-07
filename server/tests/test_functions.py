@@ -203,3 +203,25 @@ class GameTests(TestCase):
             self.send(0, "casino", picks=[2, 3])
         self.assertEqual(self.state["players"][0]["cash"], 22000)
         self.assertEqual(self.state["turn"], 1)
+
+    def test_gosuslugi_fine_event_and_payment(self):
+        with patch('server.game.choice', return_value=('Штраф ГИБДД', 'пришёл штраф ГИБДД', 'оплатил штраф ГИБДД')):
+            self.roll(0, [1, 1, 1])
+        self.assertEqual(self.state['pending']['amount'], 1000)
+        self.assertEqual(self.state['pending']['event_title'], 'Штраф ГИБДД')
+        self.assertTrue(any('пришёл штраф ГИБДД' in line for line in self.state['log']))
+        self.send(0, 'pay_rent')
+        self.assertEqual(self.state['players'][0]['cash'], 19000)
+        self.assertTrue(any('оплатил штраф ГИБДД' in line for line in self.state['log']))
+
+    def test_gosuslugi_insurance_payout(self):
+        with patch('server.game.choice', return_value=('Страховое возмещение', 'одобрена выплата по страховке', 'получил страховое возмещение')):
+            self.roll(0, [1, 1, 0])
+        self.assertEqual(self.state['pending']['amount'], -1000)
+        self.send(0, 'pay_rent')
+        self.assertEqual(self.state['players'][0]['cash'], 21000)
+        self.assertTrue(any('получил страховое возмещение' in line for line in self.state['log']))
+        for entry in BOARD.values():
+            if entry['kind'] == 'chance':
+                self.assertEqual(entry['title'], 'Госуслуги')
+                self.assertTrue(entry['image'].endswith('gosuslugi.svg'))

@@ -3,6 +3,8 @@
 const game = document.querySelector(".game");
 const board = JSON.parse(document.getElementById("board-data").textContent);
 const me = Number(game.dataset.user);
+const fullAnimations = game.dataset.fullAnimation !== "false";
+
 const colors = ["#ffb1be", "#8cffc3", "#b6ffff", "#deb6ff", "#ffe4b6"];
 const money = new Intl.NumberFormat("ru");
 const tiles = [...document.querySelectorAll(".tile")];
@@ -22,7 +24,7 @@ let sending = false;
 let retry = 500;
 let renderKey;
 let diceTimer;
-let rollTimer;
+let rollSequence = 0;
 let rolling = false;
 let moving = false;
 let movementAnimation;
@@ -247,7 +249,7 @@ function walkPlayer(playerId, path) {
     }
     const length = distances.at(-1);
     frames.forEach((frame, index) => { frame.offset = length ? distances[index] / length : index / (frames.length - 1); });
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = !fullAnimations;
     movementAnimation = pawn.animate(frames, {
         duration: reduced ? 350 : Math.max(450, path.length * 240),
         easing: "linear",
@@ -288,54 +290,71 @@ function makeDie() {
 
 function animateRoll(values) {
     clearTimeout(diceTimer);
-    clearTimeout(rollTimer);
+    const sequence = ++rollSequence;
     diceLayer.hidden = false;
     diceLayer.replaceChildren();
     rolling = true;
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = !fullAnimations;
     const duration = reduced ? 700 : 1650;
-    values.forEach((value, index) => {
+    const size = Math.max(24, Math.min(74, diceLayer.closest(".board").clientWidth * .11));
+    diceLayer.style.setProperty("--die-size", size + "px");
+    const playerId = state.roll_player;
+    const path = state.roll_path || [];
+    const dice = values.map((value, index) => {
         const track = node("div", "", "die-track");
         const cube = makeDie();
         track.dataset.value = value;
         track.append(cube);
         diceLayer.append(track);
-        const size = track.offsetWidth;
         const maxX = Math.max(0, diceLayer.clientWidth - size);
         const maxY = Math.max(0, diceLayer.clientHeight - size);
         const endX = maxX * (index ? .58 + Math.random() * .32 : .08 + Math.random() * .28);
         const endY = maxY * (.2 + Math.random() * .5);
         const face = dieFaces[value - 1];
-        const vars = {
-            "--start-x": maxX * .5 + "px", "--start-y": maxY * .85 + "px",
+        for (const [key, val] of Object.entries({
             "--end-x": endX + "px", "--end-y": endY + "px",
-            "--mid-x": (maxX * .5 + endX) / 2 + "px", "--mid-y": Math.max(0, endY - 35) + "px",
             "--face-x": -face.x + "deg", "--face-y": -face.y + "deg",
-            "--spin-x": (reduced ? 360 : 1080) - face.x + "deg", "--spin-y": (reduced ? 360 : 1440) - face.y + "deg",
-            "--die-duration": duration + "ms", "--die-delay": index * 70 + "ms",
-        };
-        for (const [key, val] of Object.entries(vars)) track.style.setProperty(key, val);
-        track.style.setProperty("--die-depth", size / 2 + "px");
-        track.classList.add("die-roll");
-        if (reduced) track.classList.add("die-soft");
+            "--die-depth": size / 2 + "px",
+        })) track.style.setProperty(key, val);
+        return { track, cube, face, maxX, maxY, endX, endY, index };
     });
     syncControls();
-    const playerId = state.roll_player;
-    const path = state.roll_path || [];
-    const landedAt = duration + 70;
-    rollTimer = setTimeout(() => {
-        rolling = false;
-        if (path.length > 1) walkPlayer(playerId, path.slice(1));
-        else {
-            positions.delete(playerId);
-            renderPawns();
+    // Start the clock after the new 3D layers have been painted, not while
+    // the phone is still laying out the board. Movement waits for completion.
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (sequence !== rollSequence) return;
+        const animations = [];
+        for (const { track, cube, face, maxX, maxY, endX, endY, index } of dice) {
+            const timing = { duration, delay: index * 70, easing: "cubic-bezier(.15,.55,.3,1)", fill: "both" };
+            if (reduced) {
+                animations.push(track.animate([{ opacity: 0 }, { opacity: 1 }], timing));
+            } else {
+                animations.push(track.animate([
+                    { transform: `translate(${maxX * .5}px, ${maxY * .85}px) scale(.65)`, offset: 0 },
+                    { transform: `translate(${(maxX * .5 + endX) / 2}px, ${Math.max(0, endY - 35)}px) scale(1.16)`, offset: .45 },
+                    { transform: `translate(${endX}px, ${endY + 10}px) scale(.92)`, offset: .72 },
+                    { transform: `translate(${endX}px, ${endY}px) scale(1)`, offset: 1 },
+                ], timing));
+                animations.push(cube.animate([
+                    { transform: "rotateX(15deg) rotateY(25deg) rotateZ(-30deg)" },
+                    { transform: `rotateX(${1080 - face.x}deg) rotateY(${1440 - face.y}deg) rotateZ(720deg)` },
+                ], timing));
+            }
         }
-        syncControls();
-    }, landedAt);
-    diceTimer = setTimeout(() => {
-        diceLayer.hidden = true;
-        diceLayer.replaceChildren();
-    }, landedAt + 5000);
+        for (const animation of animations) animation.playbackRate = 1;
+        Promise.all(animations.map(animation => animation.finished.catch(() => {}))).then(() => {
+            if (sequence !== rollSequence) return;
+            rolling = false;
+            if (path.length > 1) walkPlayer(playerId, path.slice(1));
+            else { positions.delete(playerId); renderPawns(); }
+            syncControls();
+            diceTimer = setTimeout(() => {
+                if (sequence !== rollSequence) return;
+                diceLayer.hidden = true;
+                diceLayer.replaceChildren();
+            }, 5000);
+        });
+    }));
 }
 
 function renderPlayers(viewer, current) {
@@ -462,8 +481,9 @@ function renderActions(player, current) {
     } else if (pending?.kind === "casino") {
         casino(buttons, player);
     } else if (pending) {
-        const titles = { rent: "Аренда", chance: "Шанс", tax: "Налог", taxi: "Такси" };
+        const titles = { rent: "Аренда", chance: "Госуслуги", tax: "Налог", taxi: "Такси" };
         area.append(node("p", titles[pending.kind]));
+        if (pending.kind === "chance" && pending.event_title) area.append(node("p", pending.event_title));
         const label = (pending.amount < 0 ? "Получить " : "Оплатить ") + money.format(Math.abs(pending.amount));
         buttons.append(action(label, "pay_rent", {}, { disabled: player.cash < pending.amount }));
     }
@@ -489,7 +509,7 @@ function showProperty() {
         casino: "Взнос 1 000. Можно угадать до трёх граней кубика или отказаться.",
         prison: "Перейдите на клетку тюрьмы и передайте ход.",
         taxi: "Заплатите 1 000 в банк.",
-        chance: "Получите или заплатите 1 000.",
+        chance: "Уведомление Госуслуг: штраф, госпошлина, выплата или страховое возмещение. Получите или заплатите 1 000.",
     };
     if (info.kind !== "company") {
         details.append(node("p", special[info.kind]));
@@ -695,9 +715,17 @@ chatForm.addEventListener("submit", async event => {
     if (message && await command("chat", { message }) && chatField.value.trim() === message) chatField.value = "";
 });
 
+function scrollChatToBottom() {
+    const log = document.querySelector("#message-output");
+    log.scrollTop = log.scrollHeight;
+    requestAnimationFrame(() => { log.scrollTop = log.scrollHeight; });
+}
+
+chatField.addEventListener("focus", scrollChatToBottom);
+window.visualViewport?.addEventListener("resize", scrollChatToBottom);
+
 function renderChat(snapshot) {
     const log = document.querySelector("#message-output");
-    const atBottom = log.scrollHeight - log.clientHeight - log.scrollTop < 24;
     log.replaceChildren(...snapshot.log.map(message => {
         const line = node("div");
         const author = snapshot.players.find(player =>
@@ -712,7 +740,7 @@ function renderChat(snapshot) {
         }
         return line;
     }));
-    if (atBottom) log.scrollTop = log.scrollHeight;
+    scrollChatToBottom();
 }
 
 function update(snapshot) {

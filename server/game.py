@@ -1,4 +1,4 @@
-from random import randint
+from random import choice, randint
 from threading import RLock
 from time import time
 
@@ -6,6 +6,22 @@ from django.db import transaction
 
 from .board import BOARD, GROUPS, branch_cost
 from .models import Room, User
+
+
+GOSUSLUGI_EVENTS = {
+    "payment": (
+        ("Штраф ГИБДД", "пришёл штраф ГИБДД", "оплатил штраф ГИБДД"),
+        ("Страховой полис", "пришло уведомление об оплате страховки", "оплатил страховку"),
+        ("Госпошлина", "пришло уведомление об оплате госпошлины", "оплатил госпошлину"),
+        ("Налог на имущество", "пришло начисление налога на имущество", "оплатил налог на имущество"),
+    ),
+    "payout": (
+        ("Социальная выплата", "одобрена социальная выплата", "получил социальную выплату"),
+        ("Страховое возмещение", "одобрена выплата по страховке", "получил страховое возмещение"),
+        ("Налоговый вычет", "одобрен налоговый вычет", "получил налоговый вычет"),
+        ("Возврат переплаты", "найдена переплата по налогам", "получил возврат переплаты"),
+    ),
+}
 
 
 class GameError(ValueError):
@@ -234,7 +250,12 @@ class Game:
             self.set_pending("casino")
         elif kind in {"tax", "taxi", "chance"}:
             payment = [-1000, 1000][randint(0, 1)] if kind == "chance" else {"tax": 2000, "taxi": 1000}[kind]
-            self.set_pending(kind, amount=payment)
+            if kind == "chance":
+                title, received, settled = choice(GOSUSLUGI_EVENTS["payment" if payment > 0 else "payout"])
+                self.set_pending(kind, amount=payment, event_title=title, event_received=received, event_settled=settled)
+                self.note(f"Госуслуги · {self.me.username}: {received}. Сумма: {abs(payment):,}.".replace(",", " "))
+            else:
+                self.set_pending(kind, amount=payment)
         else:
             self.finish_landing()
 
@@ -262,7 +283,11 @@ class Game:
             owner.active += cost
             owner.save(update_fields=["active"])
         verb = "платит" if cost >= 0 else "получает"
-        self.note(f"{self.me.username} {verb} {abs(cost):,}.".replace(",", " "))
+        if pending["kind"] == "chance":
+            event = pending.get("event_settled", "оплатил начисление" if cost >= 0 else "получил выплату")
+            self.note(f"Госуслуги · {self.me.username}: {event} — {abs(cost):,}.".replace(",", " "))
+        else:
+            self.note(f"{self.me.username} {verb} {abs(cost):,}.".replace(",", " "))
         self.finish_landing()
 
     def casino(self, picks):

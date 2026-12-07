@@ -48,3 +48,29 @@ class UserRegistrationViewTest(TestCase):
         })
         self.assertEqual(response.status_code, 302)  # Redirects after successful registration
         self.assertTrue(User.objects.filter(username='newuser').exists())
+
+class ProfileAnimationTest(TestCase):
+    def setUp(self):
+        self.user = User.objects.create_user(username='animationuser', password='test-password')
+        self.client.force_login(self.user)
+
+    def test_profile_saves_animation_preference(self):
+        response = self.client.get(reverse('profile_update'))
+        self.assertContains(response, 'name="full_animation"')
+        self.assertTrue(self.user.full_animation)
+        response = self.client.post(reverse('profile_update'), {'username': self.user.username})
+        self.assertEqual(response.status_code, 302)
+        self.user.refresh_from_db()
+        self.assertFalse(self.user.full_animation)
+        response = self.client.post(reverse('profile_update'), {'username': self.user.username, 'full_animation': 'on'})
+        self.assertEqual(response.status_code, 302)
+        self.user.refresh_from_db()
+        self.assertTrue(self.user.full_animation)
+
+    def test_game_reads_preference_without_showing_toggle(self):
+        room = Room.objects.create(name='animation-room')
+        self.user.full_animation = False
+        self.user.save(update_fields=['full_animation'])
+        response = self.client.get(reverse('room', args=[room.name]))
+        self.assertContains(response, 'data-full-animation="false"')
+        self.assertNotContains(response, 'id="full-animation"')

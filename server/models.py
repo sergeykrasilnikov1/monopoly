@@ -30,6 +30,7 @@ class User(AbstractUser):
     creation_datetime = models.DateTimeField(auto_now_add=True, null=True)
     room = models.ForeignKey(Room, on_delete=models.SET(None), null=True, blank=True)
     image = models.ImageField(upload_to='users_images/', null=True, blank=True)
+    full_animation = models.BooleanField('Полная анимация', default=True, help_text='3D-бросок кубиков и плавное движение фишки. Если выключить, анимация будет сокращённой.')
     lose = models.BooleanField(default=False)
     build_allowed = models.BooleanField(default=False)
     # self.cells = []

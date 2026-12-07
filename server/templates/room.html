@@ -4,7 +4,7 @@
 {% block content %}
 <main class="game" data-user="{{ user.pk }}" data-room="{{ room.pk }}"
       data-action="{% url 'game_action' room.pk %}" data-state="{% url 'game_state' room.pk %}"
-      data-lobby="{% url 'index' %}" data-avatar="{% static 'front/images/images.jpeg' %}" data-cash-icon="{% static 'front/images/cash1.svg' %}">
+      data-full-animation="{{ user.full_animation|yesno:'true,false' }}" data-lobby="{% url 'index' %}" data-avatar="{% static 'front/images/images.jpeg' %}" data-cash-icon="{% static 'front/images/cash1.svg' %}">
   <section class="players" aria-labelledby="players-heading">
     <h2 id="players-heading">Игроки</h2>
     <ul id="players"></ul>
@@ -55,5 +55,5 @@
   </dialog>
 </main>
 {{ board|json_script:"board-data" }}
-<script src="{% static 'front/js/code.js' %}?v=7" defer></script>
+<script src="{% static 'front/js/code.js' %}?v=12" defer></script>
 {% endblock %}

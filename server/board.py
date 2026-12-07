@@ -28,8 +28,10 @@ for pos, entry in BOARD.items():
     group = GROUP_BY_POSITION.get(pos)
     if entry["title"] == "Haineken":
         entry["title"] = "Старый мельник"
-    title, kind = SPECIAL.get(pos, (entry["title"], "company") if group is not None else ("Шанс", "chance"))
+    title, kind = SPECIAL.get(pos, (entry["title"], "company") if group is not None else ("Госуслуги", "chance"))
     entry.update(title=title, kind=kind, group=group, image="front/images/" + IMAGES[pos], branch_cost=round(250 * pos / 300) * 100)
+    if kind == "chance":
+        entry["image"] = "front/images/gosuslugi-official.png"
     if kind != "company":
         entry.update(cost=0, category="Особая клетка")
 
