@@ -445,7 +445,7 @@ button.trade-tile[aria-pressed="true"], button.trade-tile:hover { background: va
     .player { height: auto; min-height: 3.8rem; font-size: .67rem; padding-inline: .12rem; }
     .player .avatar { width: 1.65rem; }
     .player-balance { font-size: .72rem; white-space: normal; }
-    .player-balance small, .player .player-status { display: none; }
+    .player .player-status { display: none; }
     .player-popup { inset: 100% 0 auto; padding: .15rem; }
     .trade-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "give take" "trade-board trade-board"; }
     .trade-board { width: min(100%, 24rem); justify-self: center; }
