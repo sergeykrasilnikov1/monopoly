@@ -9,6 +9,22 @@ User = get_user_model()
 class RoomCreateForm(forms.ModelForm):
     name = forms.CharField(label="Название", max_length=100)
     players_count = forms.IntegerField(label="Количество игроков", min_value=2, max_value=5, initial=2)
+    turn_timeout = forms.TypedChoiceField(
+        label="Таймер хода",
+        choices=Room.TIMER_CHOICES,
+        coerce=int,
+        required=False,
+        initial=0,
+    )
+    ai_laws_enabled = forms.BooleanField(
+        label="ИИ-законы (Госдума с песочницей)",
+        required=False,
+        initial=False,
+    )
+
+    def clean_turn_timeout(self):
+        value = self.cleaned_data.get("turn_timeout")
+        return 0 if value in (None, "") else int(value)
 
     def clean_name(self):
         name = self.cleaned_data["name"]
@@ -20,7 +36,7 @@ class RoomCreateForm(forms.ModelForm):
 
     class Meta:
         model = Room
-        fields = ['name', 'players_count']
+        fields = ['name', 'players_count', 'turn_timeout', 'ai_laws_enabled']
 
 class LoginForm(forms.Form):
     username = forms.CharField(max_length=65)

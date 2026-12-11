@@ -74,3 +74,74 @@ class ProfileAnimationTest(TestCase):
         response = self.client.get(reverse('room', args=[room.name]))
         self.assertContains(response, 'data-full-animation="false"')
         self.assertNotContains(response, 'id="full-animation"')
+
+
+class LobbyGroupingAndRematchTest(TestCase):
+    def setUp(self):
+        self.p1 = User.objects.create_user(username="lobby_p1", password="test-password")
+        self.p2 = User.objects.create_user(username="lobby_p2", password="test-password")
+
+    def test_lobby_groups_rooms_into_open_active_and_finished(self):
+        open_room = Room.objects.create(name="Открытая", players_count=2)
+        active_room = Room.objects.create(name="Активная", players_count=2, start_game=True)
+        finished_room = Room.objects.create(
+            name="Завершённая", players_count=2, start_game=True,
+            game_state={"phase": "finished", "winner": "lobby_p1"},
+        )
+        self.client.force_login(self.p1)
+        response = self.client.get(reverse("index"))
+        self.assertEqual(list(response.context["open_rooms"]), [open_room])
+        self.assertEqual(list(response.context["active_rooms"]), [active_room])
+        self.assertEqual(list(response.context["finished_rooms"]), [finished_room])
+        self.assertContains(response, "Открытые комнаты")
+        self.assertContains(response, "Идут сейчас")
+        self.assertContains(response, "Завершённые партии")
+
+    def test_rematch_creates_shared_room_with_same_settings(self):
+        room = Room.objects.create(
+            name="Финал", players_count=2, turn_timeout=60, start_game=True,
+            game_state={"phase": "roll"},
+        )
+        self.client.force_login(self.p1)
+        url = reverse("rematch_room", args=[room.pk])
+        # Unfinished room cannot create rematch.
+        self.assertEqual(self.client.post(url).status_code, 409)
+        room.game_state = {"phase": "finished", "winner": "lobby_p1"}
+        room.save(update_fields=["game_state"])
+        self.p1.room = room
+        self.p1.save(update_fields=["room"])
+        resp1 = self.client.post(url)
+        self.assertEqual(resp1.status_code, 200)
+        data1 = resp1.json()
+        rematch = Room.objects.get(name=data1["name"])
+        self.assertEqual(rematch.players_count, 2)
+        self.assertEqual(rematch.turn_timeout, 60)
+        self.assertEqual(rematch.cell_set.count(), 40)
+        self.p1.refresh_from_db()
+        self.assertIsNone(self.p1.room)
+        # Second player clicking rematch gets redirected to the exact same room.
+        self.client.force_login(self.p2)
+        resp2 = self.client.post(url)
+        self.assertEqual(resp2.status_code, 200)
+        self.assertEqual(resp2.json()["name"], data1["name"])
+
+    def test_leave_room_from_main_menu_forfeits_active_match(self):
+        from server.game import create_board_cells, open_game
+
+        room = Room.objects.create(name="LobbyExit", players_count=2, creator=self.p1)
+        create_board_cells(room)
+        open_game(room.pk, self.p1.pk, join=True)
+        open_game(room.pk, self.p2.pk, join=True)
+        self.client.force_login(self.p1)
+        # Banner is visible in main menu
+        home = self.client.get(reverse("index"))
+        self.assertContains(home, "LobbyExit")
+        self.assertContains(home, "Сдаться и выйти")
+        # Leaving from main menu forfeits and frees player
+        resp = self.client.post(reverse("leave_room"))
+        self.assertRedirects(resp, reverse("index"))
+        self.p1.refresh_from_db()
+        room.refresh_from_db()
+        self.assertIsNone(self.p1.room)
+        self.assertEqual(room.game_state["phase"], "finished")
+        self.assertEqual(room.game_state["winner"], self.p2.username)

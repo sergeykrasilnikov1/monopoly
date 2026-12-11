@@ -3,31 +3,78 @@
 {% block content %}
 <main class="lobby">
   {% if user.is_authenticated %}
-    <section>
+    <section class="lobby-rooms">
       <div class="section-title">
         <h1>Комнаты</h1>
         {% if not user.room_id %}<a class="button" href="{% url 'create_room' %}">Создать комнату</a>{% endif %}
       </div>
       {% if user.room_id %}
-        <p><a class="button" href="{% url 'room' name=user.room.name %}">Вернуться в свою комнату</a></p>
+        <div class="panel active-room-banner">
+          <span>Вы в комнате <strong>«{{ user.room.name }}»</strong></span>
+          <div class="actions">
+            <a class="button" href="{% url 'room' name=user.room.name %}">Вернуться в комнату</a>
+            <form action="{% url 'leave_room' %}" method="post" {% if user.room.start_game and user.room.game_state.phase != "finished" and not user.lose %}onsubmit="return confirm('Партия ещё идёт. Выйти из комнаты и сдаться?')"{% endif %}>
+              {% csrf_token %}
+              <button type="submit" class="secondary">{% if user.room.start_game and user.room.game_state.phase != "finished" and not user.lose %}Сдаться и выйти{% else %}Покинуть комнату{% endif %}</button>
+            </form>
+          </div>
+        </div>
       {% endif %}
-      <ul class="room-list">
-        {% for room in rooms %}
-          <li class="panel room-card">
-            <h2>{{ room.name }}</h2>
-            <p>{{ room.user_set.count }} / {{ room.players_count }} игроков</p>
-            {% if room.game_state.winner %}
-              <span>Победитель · {{ room.game_state.winner }}</span>
-            {% elif room.start_game %}
-              <span>Партия идёт</span>
-            {% elif not user.room_id or user.room_id == room.id %}
-              <a href="{% url 'room' name=room.name %}">Войти в комнату</a>
-            {% endif %}
-          </li>
-        {% empty %}
-          <li>Открытых комнат пока нет.</li>
-        {% endfor %}
-      </ul>
+
+      <div class="room-group">
+        <h2 class="room-group-title">Открытые комнаты <span class="room-count">{{ open_rooms|length }}</span></h2>
+        <ul class="room-list">
+          {% for room in open_rooms %}
+            <li class="panel room-card">
+              <h3>{{ room.name }}</h3>
+              <p>{{ room.user_set.count }} / {{ room.players_count }} игроков{% if room.turn_timeout %} · ⏱ {{ room.turn_timeout }}с{% endif %}{% if room.ai_laws_enabled %} · ⚖️ ИИ{% endif %}</p>
+              {% if not user.room_id or user.room_id == room.id %}
+                <a class="button room-join" href="{% url 'room' name=room.name %}">Войти в комнату</a>
+              {% endif %}
+            </li>
+          {% empty %}
+            <li class="room-empty">Открытых комнат пока нет.</li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      {% if active_rooms %}
+        <div class="room-group">
+          <h2 class="room-group-title">Идут сейчас <span class="room-count">{{ active_rooms|length }}</span></h2>
+          <ul class="room-list">
+            {% for room in active_rooms %}
+              <li class="panel room-card">
+                <h3>{{ room.name }}</h3>
+                <p>{{ room.user_set.count }} / {{ room.players_count }} игроков{% if room.turn_timeout %} · ⏱ {{ room.turn_timeout }}с{% endif %}{% if room.ai_laws_enabled %} · ⚖️ ИИ{% endif %}</p>
+                {% if user.room_id == room.id %}
+                  <a class="button room-join" href="{% url 'room' name=room.name %}">Вернуться</a>
+                {% else %}
+                  <span class="room-badge">Партия идёт</span>
+                {% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+
+      {% if finished_rooms %}
+        <details class="panel finished-rooms">
+          <summary>Завершённые партии <span class="room-count">{{ finished_rooms|length }}</span></summary>
+          <ul class="room-list">
+            {% for room in finished_rooms %}
+              <li class="room-card room-card-finished">
+                <h3>{{ room.name }}</h3>
+                <p>{{ room.players_count }} игроков{% if room.turn_timeout %} · ⏱ {{ room.turn_timeout }}с{% endif %}</p>
+                {% if room.game_state.winner %}
+                  <span class="room-badge">🏆 {{ room.game_state.winner }}</span>
+                {% else %}
+                  <span class="room-badge">Завершена</span>
+                {% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        </details>
+      {% endif %}
     </section>
     <aside class="panel">
       <h2>В лобби</h2>

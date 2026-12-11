@@ -4,8 +4,20 @@ from django.db import models
 
 
 class Room(models.Model):
+    TIMER_CHOICES = (
+        (0, "Без таймера"),
+        (30, "30 секунд"),
+        (60, "60 секунд"),
+        (90, "90 секунд"),
+        (120, "2 минуты"),
+        (180, "3 минуты"),
+    )
+
     name = models.CharField(max_length=100, unique=True)
+    creator = models.ForeignKey('User', on_delete=models.SET_NULL, null=True, blank=True, related_name='created_rooms')
     players_count = models.PositiveSmallIntegerField(default=0)
+    turn_timeout = models.PositiveSmallIntegerField(default=0, choices=TIMER_CHOICES)
+    ai_laws_enabled = models.BooleanField("ИИ-законы (Госдума)", default=False)
     creation_datetime = models.DateTimeField(auto_now_add=True, null=True)
     round = models.PositiveIntegerField(default=0)
     current_player = models.SmallIntegerField(default=0)
@@ -26,6 +38,7 @@ class User(AbstractUser):
     pos = models.PositiveIntegerField(default=0)
     in_prison = models.BooleanField(default=False)
     count_roll_in_prison = models.PositiveSmallIntegerField(default=0)
+    jail_cards = models.PositiveSmallIntegerField(default=0)
     monopoly = models.CharField(max_length=20, default='', blank=True)
     creation_datetime = models.DateTimeField(auto_now_add=True, null=True)
     room = models.ForeignKey(Room, on_delete=models.SET(None), null=True, blank=True)

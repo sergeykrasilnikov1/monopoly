@@ -4,28 +4,57 @@
 {% block content %}
 <main class="game" data-user="{{ user.pk }}" data-room="{{ room.pk }}"
       data-action="{% url 'game_action' room.pk %}" data-state="{% url 'game_state' room.pk %}"
+      data-rematch="{% url 'rematch_room' room.pk %}" data-propose-law="{% url 'propose_law' room.pk %}"
       data-full-animation="{{ user.full_animation|yesno:'true,false' }}" data-lobby="{% url 'index' %}" data-avatar="{% static 'front/images/images.jpeg' %}" data-cash-icon="{% static 'front/images/cash1.svg' %}">
   <section class="players" aria-labelledby="players-heading">
+    <div class="turn-box">
+      <div class="turn-header">
+        <p id="turn" role="status">Подключение к комнате…</p>
+        <span id="turn-timer" class="turn-timer" hidden aria-live="off"></span>
+      </div>
+      <div id="timer-control" class="timer-control" hidden>
+        <label for="timer-select">Таймер хода</label>
+        <select id="timer-select" aria-label="Таймер хода">
+          {% for seconds, label in timer_choices %}
+            <option value="{{ seconds }}">{{ label }}</option>
+          {% endfor %}
+        </select>
+        <label class="fast-mode-toggle">
+          <input id="fast-mode-checkbox" type="checkbox">
+          <span>⚡ Быстрый режим</span>
+        </label>
+      </div>
+    </div>
     <h2 id="players-heading">Игроки</h2>
     <ul id="players"></ul>
   </section>
   <section class="panel board-panel" aria-label="Игровое поле">
     <div id="board" class="board">
       <div class="board-center">
-        <p id="turn" role="status">Подключение к комнате…</p>
+        <div id="modifiers" class="modifiers" hidden aria-label="Активные события"></div>
+        <div id="event-banner" class="event-banner" hidden role="status" aria-live="polite"></div>
         <section class="controls" aria-label="Действия в игре">
           <p id="connection" role="status">Подключение…</p>
           <p id="error" role="alert" hidden></p>
           <div id="action-area"></div>
         </section>
         <div id="dice" class="dice" aria-hidden="true" hidden></div>
-        <section class="chat" aria-label="Чат и события">
-          <div id="message-output" role="log" tabindex="0" aria-label="Сообщения и события"></div>
-          <form id="chat-form" class="chat-form">
-            <input id="message-input" class="chat-input" type="text" maxlength="500" required enterkeyhint="send"
-                   aria-label="Сообщение" placeholder="Type your message">
-          </form>
-        </section>
+        <div class="center-stage">
+          <section class="chat" aria-label="Чат и события">
+            <div id="message-output" role="log" tabindex="0" aria-label="Сообщения и события"></div>
+            <form id="chat-form" class="chat-form">
+              <input id="message-input" class="chat-input" type="text" maxlength="500" required enterkeyhint="send"
+                     aria-label="Сообщение" placeholder="Type your message">
+            </form>
+          </section>
+          <section id="center-panel" class="center-panel" hidden aria-labelledby="center-panel-title">
+            <div class="center-panel-head">
+              <h2 id="center-panel-title"></h2>
+              <button id="center-panel-close" type="button" class="secondary" aria-label="Закрыть">×</button>
+            </div>
+            <div id="center-panel-body" class="center-panel-body"></div>
+          </section>
+        </div>
       </div>
       {% for cell in board %}
         <button type="button" class="tile" data-pos="{{ cell.position }}" data-kind="{{ cell.kind }}"
@@ -39,21 +68,8 @@
       <div id="pawn-layer" aria-hidden="true"></div>
     </div>
   </section>
-  <dialog id="property-dialog" aria-labelledby="property-title">
-    <div class="dialog-title">
-      <h2 id="property-title"></h2>
-      <form method="dialog"><button class="secondary" aria-label="Закрыть">×</button></form>
-    </div>
-    <div id="property-details"></div>
-  </dialog>
-  <dialog id="trade-dialog" aria-labelledby="trade-title">
-    <div class="dialog-title">
-      <h2 id="trade-title">Предложить сделку</h2>
-      <form method="dialog"><button class="secondary" aria-label="Закрыть">×</button></form>
-    </div>
-    <form id="trade-form"></form>
-  </dialog>
 </main>
 {{ board|json_script:"board-data" }}
-<script src="{% static 'front/js/code.js' %}?v=12" defer></script>
+{{ card_guide|json_script:"card-guide-data" }}
+<script type="module" src="{% static 'front/js/code.js' %}?v=41"></script>
 {% endblock %}
