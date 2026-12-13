@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 290 112" fill="none">
+  <!-- Large orange tilted C badge -->
+  <path
+    d="M8 22 C8 13, 16 7, 25 9 L64 17 C70 18.5, 74 24, 74 31 V81 C74 88, 70 93.5, 64 95 L25 103 C16 105, 8 99, 8 90 Z"
+    fill="#f25c05"
+  />
+  <path
+    d="M57 36 L28 31 C24 30.5, 22 33, 22 37 V75 C22 79, 24 81.5, 28 81 L57 76"
+    stroke="#ffffff"
+    stroke-width="7.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Large bold ситилинк -->
+  <text
+    x="82"
+    y="72"
+    font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+    font-weight="800"
+    font-size="41"
+    letter-spacing="-0.5"
+    fill="#f25c05"
+  >ситилинк</text>
+</svg>

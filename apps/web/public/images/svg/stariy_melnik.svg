@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 186" fill="none">
+  <!-- Detailed golden-ochre wooden windmill -->
+  <g stroke="#6b5218" stroke-width="2.4" stroke-linejoin="round">
+    <!-- Tower body with horizontal planks -->
+    <path d="M93 98 L103 48 L117 48 L127 98 Z" fill="#e8d284"/>
+    <line x1="99" y1="64" x2="121" y2="64" stroke="#b6933a" stroke-width="1.5"/>
+    <line x1="96" y1="78" x2="124" y2="78" stroke="#b6933a" stroke-width="1.5"/>
+    <!-- Conical roof & weathervane flag -->
+    <path d="M99 48 Q110 32 121 48 Z" fill="#d4b44a"/>
+    <line x1="110" y1="34" x2="110" y2="20" stroke="#6b5218" stroke-width="2.2"/>
+    <polygon points="110,20 123,25 110,30" fill="#d4b44a"/>
+    <!-- Arched door & attic window -->
+    <path d="M103 98 V83 A7 7 0 0 1 117 83 V98 Z" fill="#7c5d18"/>
+    <circle cx="110" cy="59" r="3.8" fill="#3f2d0a"/>
+  </g>
+
+  <!-- 4 lattice windmill sails -->
+  <g stroke="#6b5218" stroke-width="2" stroke-linejoin="round">
+    <!-- Top-left -->
+    <g transform="rotate(-45 110 52)">
+      <rect x="64" y="45" width="44" height="12" fill="#f5e3a4"/>
+      <line x1="74" y1="45" x2="74" y2="57" stroke="#8b6b20" stroke-width="1.5"/>
+      <line x1="84" y1="45" x2="84" y2="57" stroke="#8b6b20" stroke-width="1.5"/>
+      <line x1="94" y1="45" x2="94" y2="57" stroke="#8b6b20" stroke-width="1.5"/>
+      <line x1="64" y1="51" x2="108" y2="51" stroke="#8b6b20" stroke-width="1.4"/>
+    </g>
+    <!-- Top-right -->
+    <g transform="rotate(45 110 52)">
+      <rect x="64" y="45" width="44" height="12" fill="#f5e3a4"/>
+      <line x1="74" y1="45" x2="74" y2="57" stroke="#8b6b20" stroke-width="1.5"/>
+      <line x1="84" y1="45" x2="84" y2="57" stroke="#8b6b20" stroke-width="1.5"/>
+      <line x1="94" y1="45" x2="94" y2="57" stroke="#8b6b20" stroke-width="1.5"/>
+      <line x1="64" y1="51" x2="108" y2="51" stroke="#8b6b20" stroke-width="1.4"/>
+    </g>
+    <!-- Bottom-right -->
+    <g transform="rotate(135 110 52)">
+      <rect x="64" y="45" width="44" height="12" fill="#e6cf7e"/>
+      <line x1="74" y1="45" x2="74" y2="57" stroke="#8b6b20" stroke-width="1.5"/>
+      <line x1="84" y1="45" x2="84" y2="57" stroke="#8b6b20" stroke-width="1.5"/>
+      <line x1="94" y1="45" x2="94" y2="57" stroke="#8b6b20" stroke-width="1.5"/>
+      <line x1="64" y1="51" x2="108" y2="51" stroke="#8b6b20" stroke-width="1.4"/>
+    </g>
+    <!-- Bottom-left -->
+    <g transform="rotate(-135 110 52)">
+      <rect x="64" y="45" width="44" height="12" fill="#e6cf7e"/>
+      <line x1="74" y1="45" x2="74" y2="57" stroke="#8b6b20" stroke-width="1.5"/>
+      <line x1="84" y1="45" x2="84" y2="57" stroke="#8b6b20" stroke-width="1.5"/>
+      <line x1="94" y1="45" x2="94" y2="57" stroke="#8b6b20" stroke-width="1.5"/>
+      <line x1="64" y1="51" x2="108" y2="51" stroke="#8b6b20" stroke-width="1.4"/>
+    </g>
+    <circle cx="110" cy="52" r="5" fill="#6b5218"/>
+  </g>
+
+  <!-- Detailed golden wheat stalk -->
+  <path d="M16 106 Q72 103 148 106" stroke="#b68d24" stroke-width="3.2" stroke-linecap="round"/>
+  <g fill="#e6c860" stroke="#8b6b20" stroke-width="1.2">
+    <ellipse cx="96" cy="100" rx="7" ry="3.2" transform="rotate(-18 96 100)"/>
+    <ellipse cx="110" cy="99" rx="7" ry="3.2" transform="rotate(-18 110 99)"/>
+    <ellipse cx="124" cy="99" rx="7" ry="3.2" transform="rotate(-18 124 99)"/>
+    <ellipse cx="102" cy="111" rx="7" ry="3.2" transform="rotate(16 102 111)"/>
+    <ellipse cx="116" cy="111" rx="7" ry="3.2" transform="rotate(16 116 111)"/>
+    <ellipse cx="130" cy="110" rx="7" ry="3.2" transform="rotate(16 130 110)"/>
+  </g>
+
+  <!-- Rich dark-green Russian stylized serif lettering (big & legible) -->
+  <text
+    x="130"
+    y="142"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-weight="900"
+    font-size="33"
+    fill="#095a1e"
+  >Старый</text>
+  <text
+    x="110"
+    y="178"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-weight="900"
+    font-size="46"
+    letter-spacing="-0.5"
+    fill="#095a1e"
+  >Мельник</text>
+</svg>

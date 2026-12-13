@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 156" fill="none">
+  <!-- Rosneft 7 vertical bars (black diamond top + 3 golden bottom bars) -->
+  <g>
+    <!-- Bar 1 (far left) -->
+    <polygon points="72,44 80,44 80,74 72,66" fill="#111111"/>
+    <!-- Bar 2 -->
+    <polygon points="83,32 91,32 91,85 83,77" fill="#111111"/>
+    <!-- Bar 3 (left gold) -->
+    <polygon points="94,20 102,20 102,68 94,76" fill="#111111"/>
+    <polygon points="94,76 102,68 102,110 94,110" fill="#f5c400"/>
+    <!-- Bar 4 (center gold) -->
+    <polygon points="105,10 115,10 115,58 105,58" fill="#111111"/>
+    <polygon points="105,60 115,60 115,110 105,110" fill="#f5c400"/>
+    <!-- Bar 5 (right gold) -->
+    <polygon points="118,20 126,20 126,76 118,68" fill="#111111"/>
+    <polygon points="118,68 126,76 126,110 118,110" fill="#f5c400"/>
+    <!-- Bar 6 -->
+    <polygon points="129,32 137,32 137,77 129,85" fill="#111111"/>
+    <!-- Bar 7 (far right) -->
+    <polygon points="140,44 148,44 148,66 140,74" fill="#111111"/>
+  </g>
+  <!-- Crisp wide wordmark -->
+  <text
+    x="110"
+    y="144"
+    text-anchor="middle"
+    font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+    font-weight="900"
+    font-size="31"
+    letter-spacing="1.5"
+    textLength="196"
+    lengthAdjust="spacingAndGlyphs"
+    fill="#111111"
+  >РОСНЕФТЬ</text>
+</svg>

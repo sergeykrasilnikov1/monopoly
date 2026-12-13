@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" fill="none">
+  <!-- Outer prison frame -->
+  <rect x="24" y="24" width="92" height="92" rx="3" stroke="#111111" stroke-width="5" fill="none"/>
+  <!-- Top & bottom light grey bars -->
+  <rect x="26.5" y="26.5" width="87" height="8" fill="#d4d4d8"/>
+  <rect x="26.5" y="105.5" width="87" height="8" fill="#d4d4d8"/>
+  <line x1="24" y1="35" x2="116" y2="35" stroke="#111111" stroke-width="4"/>
+  <line x1="24" y1="105" x2="116" y2="105" stroke="#111111" stroke-width="4"/>
+  <!-- Vertical prison bars -->
+  <line x1="40" y1="35" x2="40" y2="96" stroke="#111111" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="40" cy="101" r="2.3" fill="#111111"/>
+  <line x1="100" y1="35" x2="100" y2="96" stroke="#111111" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="100" cy="101" r="2.3" fill="#111111"/>
+  <line x1="55" y1="35" x2="55" y2="50" stroke="#111111" stroke-width="4.5" stroke-linecap="round"/>
+  <line x1="70" y1="35" x2="70" y2="43" stroke="#111111" stroke-width="4.5" stroke-linecap="round"/>
+  <line x1="85" y1="35" x2="85" y2="50" stroke="#111111" stroke-width="4.5" stroke-linecap="round"/>
+  <line x1="55" y1="86" x2="55" y2="94" stroke="#111111" stroke-width="4.5" stroke-linecap="round"/>
+  <line x1="85" y1="86" x2="85" y2="94" stroke="#111111" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Prisoner shoulders & striped shirt -->
+  <path d="M46 105 V98 C46 90, 56 86, 70 86 C84 86, 94 90, 94 98 V105 Z" fill="#ffffff" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+  <line x1="47" y1="95" x2="93" y2="95" stroke="#111111" stroke-width="3.5"/>
+  <line x1="47" y1="101" x2="93" y2="101" stroke="#111111" stroke-width="3.5"/>
+  <!-- Neck & peach head -->
+  <path d="M64 81 V88 Q70 92 76 88 V81 Z" fill="#fbc4a4" stroke="#111111" stroke-width="3.5"/>
+  <path d="M55 64 C51 64, 51 72, 55 72 C56 80, 62 84, 70 85 C78 84, 84 80, 85 72 C89 72, 89 64, 85 64 V60 H55 Z" fill="#fbc4a4" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Prisoner cap -->
+  <path d="M55 60 C55 48, 85 48, 85 60 Z" fill="#e4e4e7" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+  <line x1="60" y1="54" x2="67" y2="54" stroke="#111111" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="74" cy="54" r="2.2" fill="#111111"/>
+</svg>

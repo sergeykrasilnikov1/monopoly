@@ -1,0 +1,12 @@
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(".");
+
+/* Base palette for widgets. Alpha variants are derived inside the frame on demand. */
+@source inline("{bg,text,border}-{emerald,amber,rose,purple,violet,sky,cyan,indigo,pink,orange,red,green,yellow,slate,zinc}-{100,200,300,400,500,600,700,800,900,950}");
+@source inline("{from,to}-{emerald,amber,rose,purple,violet,sky,cyan,indigo,pink,orange,slate}-{400,500,600,700,800,900,950}");
+@source inline("bg-gradient-to-{r,l,t,b,br,tr,bl,tl}");
+@source inline("grid-cols-{1,2,3,4,5,6} gap-{1,1.5,2,2.5,3,4,5,6} p-{1,1.5,2,2.5,3,4,5,6} px-{2,3,4,5,6} py-{1,1.5,2,2.5,3,4}");
+@source inline("rounded-{md,lg,xl,2xl,3xl,full} text-{xs,sm,base,lg,xl,2xl,3xl,4xl} font-{medium,semibold,bold,extrabold,black}");
+@source inline("animate-{pulse,bounce,spin,ping} shadow-{sm,md,lg,xl,2xl}");
+@source inline("h-24 rounded-b-xl bg-slate-950/95");

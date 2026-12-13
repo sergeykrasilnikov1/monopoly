@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 142 404" fill="none">
+  <defs>
+    <linearGradient id="sberRing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#21a038"/>
+      <stop offset="50%" stop-color="#a3e635"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+  </defs>
+  <g transform="rotate(-90 71 202) translate(-131, 131)">
+    <!-- Sber gradient circle + checkmark -->
+    <circle cx="58" cy="71" r="42" stroke="url(#sberRing)" stroke-width="11"/>
+    <path d="M36 69 L54 85 L92 48" stroke="#21a038" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Bold green СБЕР -->
+    <text
+      x="122"
+      y="92"
+      font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+      font-weight="900"
+      font-size="68"
+      letter-spacing="2"
+      fill="#21a038"
+    >СБЕР</text>
+  </g>
+</svg>

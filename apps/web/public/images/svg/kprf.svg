@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 343 404" fill="none">
+  <defs>
+    <path id="kprfArc" d="M 88 286 A 138 138 0 1 1 255 286"/>
+  </defs>
+  <!-- Arched motto -->
+  <text
+    font-family="Georgia, 'Times New Roman', serif"
+    font-weight="700"
+    font-size="22"
+    letter-spacing="1.5"
+    fill="#b90000"
+  >
+    <textPath href="#kprfArc" startOffset="50%" text-anchor="middle">• РОССИЯ • ТРУД • НАРОДОВЛАСТИЕ • СОЦИАЛИЗМ •</textPath>
+  </text>
+  <!-- Open book outline -->
+  <path
+    d="M84 114 Q128 106 171 124 Q214 106 258 114 L236 266 Q204 256 171 268 Q138 256 106 266 Z"
+    stroke="#b90000"
+    stroke-width="4.5"
+    fill="none"
+    stroke-linejoin="round"
+  />
+  <line x1="171" y1="124" x2="171" y2="268" stroke="#b90000" stroke-width="4"/>
+  <!-- Crossed hammer & sickle -->
+  <g fill="#b90000">
+    <!-- Hammer -->
+    <polygon points="94,132 132,96 156,96 112,150"/>
+    <path d="M124 128 L244 246 L234 256 L114 138 Z"/>
+    <!-- Sickle blade -->
+    <path d="M188 76 C248 116, 260 194, 212 232 C176 260, 134 248, 120 226 L132 216 C146 232, 174 238, 198 218 C236 188, 228 124, 184 82 Z"/>
+    <!-- Sickle handle -->
+    <path d="M126 220 L92 252 C84 260, 96 272, 104 264 L134 230 Z"/>
+  </g>
+  <!-- Heavy red КПРФ -->
+  <text
+    x="171.5"
+    y="386"
+    text-anchor="middle"
+    font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+    font-weight="900"
+    font-size="108"
+    letter-spacing="2"
+    fill="#b90000"
+  >КПРФ</text>
+</svg>

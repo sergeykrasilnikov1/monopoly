@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 128" fill="none">
+  <!-- Classic Gazprom G + flame -->
+  <path
+    d="M54 10 C60 26, 65 40, 65 54 C65 65, 60 74, 54 81 C48 74, 43 65, 43 54 C43 40, 48 26, 54 10 Z"
+    fill="#0079c2"
+  />
+  <path
+    d="M54 27 C57.5 38, 60 46, 60 55 C60 62, 57.5 68, 54 73 C50.5 68, 48 62, 48 55 C48 46, 50.5 38, 54 27 Z"
+    fill="#ffffff"
+  />
+  <path
+    d="M54 38 C56.5 46, 58 51, 58 57 C58 62, 56 66, 54 69 C52 66, 50 62, 50 57 C50 51, 51.5 46, 54 38 Z"
+    fill="#0079c2"
+  />
+  <path
+    d="M42 54 C24 56, 12 70, 12 87 C12 105, 26 118, 44 118 C59 118, 70 109, 72 95 L72 86 L46 86 L46 95 L61 95 C59 103, 52 108, 43 108 C31 108, 22 99, 22 87 C22 76, 30 67, 42 66 Z"
+    fill="#0079c2"
+  />
+  <!-- Bold condensed wordmark -->
+  <text
+    x="158"
+    y="108"
+    text-anchor="middle"
+    font-family="'Arial Narrow', 'Roboto Condensed', system-ui, sans-serif"
+    font-weight="900"
+    font-size="40"
+    letter-spacing="-0.5"
+    textLength="148"
+    lengthAdjust="spacingAndGlyphs"
+    fill="#0079c2"
+  >ГАЗПРОМ</text>
+</svg>

@@ -8,3 +8,9 @@ staticfiles/
 .env
 .env.*
 media/
+**/node_modules/
+**/dist/
+**/*.tsbuildinfo
+**/*.db
+**/*.db-*
+uploads/

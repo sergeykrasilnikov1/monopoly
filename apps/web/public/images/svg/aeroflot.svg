@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 106 404" fill="none">
+  <g transform="rotate(-90 53 202) translate(-149, 149)">
+    <!-- Dark blue AEROFLOT wordmark -->
+    <text
+      x="20"
+      y="70"
+      font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+      font-weight="800"
+      font-size="44"
+      letter-spacing="2.5"
+      fill="#004489"
+    >AEROFLOT</text>
+    <!-- Waving Russian tricolor flag on right -->
+    <g transform="translate(284, 16)">
+      <path d="M0 54 C24 38, 52 24, 96 6 L92 18 C52 34, 24 46, 0 58 Z" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
+      <path d="M0 58 C24 46, 52 34, 92 18 L86 30 C48 44, 22 54, 0 62 Z" fill="#004489"/>
+      <path d="M0 62 C22 54, 48 44, 86 30 L80 42 C46 54, 20 62, 0 66 Z" fill="#e11d24"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 404" fill="none">
+  <g transform="rotate(-90 80 202) translate(-122, 122)">
+    <!-- Lime-green S7 circle -->
+    <circle cx="72" cy="80" r="56" fill="#b4d300"/>
+    <text
+      x="72"
+      y="102"
+      text-anchor="middle"
+      font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+      font-weight="900"
+      font-size="68"
+      letter-spacing="-2"
+      fill="#ffffff"
+    >S7</text>
+    <!-- Grey Airlines wordmark -->
+    <text
+      x="148"
+      y="100"
+      font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+      font-weight="600"
+      font-size="64"
+      fill="#737679"
+    >Airlines</text>
+  </g>
+</svg>

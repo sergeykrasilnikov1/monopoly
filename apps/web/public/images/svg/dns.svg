@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 116" fill="none">
+  <!-- Large bold geometric orange DNS filling the tile -->
+  <g fill="#f97316">
+    <!-- D -->
+    <path d="M12 12 H60 C82 12, 92 26, 92 46 C92 66, 82 80, 60 80 H12 Z M28 27 V65 H56 C69 65, 76 58, 76 46 C76 34, 69 27, 56 27 Z"/>
+    <!-- N -->
+    <path d="M102 12 H118 L156 56 V12 H172 V80 H156 L118 36 V80 H102 Z"/>
+    <!-- S -->
+    <path d="M182 64 H224 C230 64, 232 61, 232 57 C232 53, 230 51, 224 51 H202 C188 51, 181 42, 181 31 C181 20, 190 12, 205 12 H246 V27 H205 C199 27, 197 29, 197 33 C197 36.5, 199 38, 205 38 H226 C241 38, 249 46, 249 58 C249 71, 239 80, 224 80 H182 Z"/>
+  </g>
+  <!-- Compact legible subtitle underneath -->
+  <text
+    x="130"
+    y="106"
+    text-anchor="middle"
+    font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+    font-weight="800"
+    font-size="18"
+    letter-spacing="1.2"
+    fill="#ea580c"
+  >ЦИФРОВАЯ ТЕХНИКА</text>
+</svg>

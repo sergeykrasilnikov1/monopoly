@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 340" fill="none">
+  <g transform="rotate(-90 66 170) translate(-104, 104)">
+    <!-- Larger bold Wargaming circular twin-arrow emblem -->
+    <circle cx="52" cy="66" r="42" stroke="#111111" stroke-width="8" fill="none"/>
+    <path d="M38 88 C30 70, 34 48, 50 38 L46 31 L64 36 L55 52 L52 46 C42 54, 42 72, 48 86 Z" fill="#111111"/>
+    <path d="M58 90 C50 74, 52 56, 66 50 L62 43 L80 48 L71 64 L68 58 C60 64, 60 76, 66 88 Z" fill="#111111"/>
+    <!-- Much larger bold WARGAMING -->
+    <text
+      x="106"
+      y="68"
+      font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+      font-weight="900"
+      font-size="36"
+      letter-spacing="0.2"
+      fill="#111111"
+    >WARGAMING</text>
+    <text
+      x="108"
+      y="98"
+      font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+      font-weight="700"
+      font-size="18"
+      letter-spacing="4"
+      fill="#374151"
+    >LET'S BATTLE</text>
+  </g>
+</svg>
