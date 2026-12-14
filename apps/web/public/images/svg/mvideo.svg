@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 393 101" fill="none">
+  <!-- Stylized cursive M. -->
+  <text
+    x="20"
+    y="76"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-style="italic"
+    font-weight="900"
+    font-size="80"
+    fill="#e31235"
+  >м</text>
+  <circle cx="108" cy="68" r="8.5" fill="#e31235"/>
+  <!-- Bold red ВИДЕО -->
+  <text
+    x="122"
+    y="75"
+    font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+    font-weight="900"
+    font-size="64"
+    letter-spacing="0.5"
+    fill="#e31235"
+  >ВИДЕО</text>
+</svg>

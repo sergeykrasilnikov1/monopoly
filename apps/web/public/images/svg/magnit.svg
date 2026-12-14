@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 92 332" fill="none">
+  <g transform="rotate(-90 46 166) translate(-120, 120)">
+    <!-- Magnit rounded-corner M emblem -->
+    <path
+      d="M14 22 h38 c14 0 22 8 22 22 v28 h-12 V46 c0-8-4-12-12-12 H14 V22 Z"
+      fill="#e30613"
+    />
+    <path
+      d="M74 78 H36 c-14 0-22-8-22-22 V28 h12 v26 c0 8 4 12 12 12 h36 v12 Z"
+      fill="#e30613"
+    />
+    <path
+      d="M31 60 V40 h7 l6 10 l6-10 h7 v20 h-6 V49 l-7 11 l-7-11 v11 h-6 Z"
+      fill="#e30613"
+    />
+    <!-- Bold wordmark -->
+    <text
+      x="92"
+      y="68"
+      font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+      font-weight="900"
+      font-size="52"
+      letter-spacing="2"
+      fill="#e30613"
+    >МАГНИТ</text>
+  </g>
+</svg>

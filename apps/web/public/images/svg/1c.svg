@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 100" fill="none">
+  <!-- Ground shadow -->
+  <ellipse cx="130" cy="88" rx="114" ry="6" fill="#0f172a" fill-opacity="0.38"/>
+
+  <!-- Upper champagne-gold two-tone Maybach silhouette -->
+  <path
+    d="M24 44 L54 38 C72 24, 92 18, 128 18 C156 18, 174 26, 192 40 L236 46 C244 48, 248 52, 248 58 L244 74 L18 74 L14 58 C14 50, 18 46, 24 44 Z"
+    fill="#cbbba0"
+    stroke="#1e293b"
+    stroke-width="2.5"
+    stroke-linejoin="round"
+  />
+  <!-- Lower glossy black body -->
+  <path
+    d="M15 54 L247 54 L245 75 L220 75 A20 20 0 0 0 180 75 L82 75 A20 20 0 0 0 42 75 L17 75 Z"
+    fill="#111827"
+  />
+  <!-- Chrome beltline trim -->
+  <line x1="20" y1="53" x2="244" y2="53" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Tinted cabin windows + chrome B-pillar -->
+  <path d="M74 42 C86 28, 102 24, 125 24 L125 45 L74 45 Z" fill="#0f172a" stroke="#94a3b8" stroke-width="1.8"/>
+  <path d="M132 24 C152 24, 168 30, 182 45 L132 45 Z" fill="#0f172a" stroke="#94a3b8" stroke-width="1.8"/>
+  <rect x="125" y="23" width="7" height="23" fill="#e2e8f0"/>
+
+  <!-- Taillight & headlight -->
+  <path d="M16 48 L32 47 L26 57 L15 56 Z" fill="#dc2626"/>
+  <path d="M232 49 L246 52 L245 58 L230 56 Z" fill="#f8fafc"/>
+
+  <!-- Alloy wheels -->
+  <g>
+    <circle cx="62" cy="72" r="17" fill="#111827" stroke="#334155" stroke-width="2.5"/>
+    <circle cx="62" cy="72" r="11" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+    <circle cx="62" cy="72" r="4" fill="#1e293b"/>
+  </g>
+  <g>
+    <circle cx="200" cy="72" r="17" fill="#111827" stroke="#334155" stroke-width="2.5"/>
+    <circle cx="200" cy="72" r="11" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+    <circle cx="200" cy="72" r="4" fill="#1e293b"/>
+  </g>
+</svg>

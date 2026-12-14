@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 340" fill="none">
+  <g transform="rotate(-90 70 170) translate(-100, 100)">
+    <!-- T-Bank yellow shield with bold black T -->
+    <path
+      d="M16 20 H100 V72 C100 100, 78 115, 58 124 C38 115, 16 100, 16 72 Z"
+      fill="#ffdd2d"
+      stroke="#111111"
+      stroke-width="3.5"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M34 40 H82 V54 H65 V100 H51 V54 H34 Z"
+      fill="#111111"
+    />
+    <!-- Bold black Т-БАНК -->
+    <text
+      x="110"
+      y="89"
+      font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+      font-weight="900"
+      font-size="46"
+      letter-spacing="0.5"
+      fill="#111111"
+    >Т-БАНК</text>
+  </g>
+</svg>

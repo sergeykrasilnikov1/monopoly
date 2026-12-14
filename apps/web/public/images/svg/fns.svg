@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 340" fill="none">
+  <g transform="rotate(-90 72 170) translate(-98, 98)">
+    <!-- Detailed FNS blue circular seal -->
+    <g transform="translate(64, 72)">
+      <!-- Tricolor ribbon emerging from bottom-right of seal -->
+      <path d="M22 36 C36 34, 48 30, 56 20 L60 30 C50 42, 36 46, 20 46 Z" fill="#ffffff" stroke="#0066b3" stroke-width="1.5"/>
+      <path d="M20 44 C36 44, 50 40, 60 28 L63 38 C52 50, 36 54, 18 52 Z" fill="#0066b3"/>
+      <path d="M18 50 C36 52, 52 48, 63 36 L65 45 C52 58, 36 60, 16 58 Z" fill="#e11d24"/>
+      <!-- Outer blue ring & white field -->
+      <circle cx="0" cy="0" r="54" fill="#0066b3"/>
+      <circle cx="0" cy="0" r="41" fill="#ffffff"/>
+      <circle cx="0" cy="0" r="48" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="3 4"/>
+      <!-- Double-headed eagle silhouette (grey) -->
+      <path
+        d="M-32 -6 C-26 -24, -14 -26, -8 -16 L-5 -24 C-10 -28, -4 -34, 0 -28 C4 -34, 10 -28, 5 -24 L8 -16 C14 -26, 26 -24, 32 -6 C28 10, 18 22, 8 24 L0 32 L-8 24 C-18 22, -28 10, -32 -6 Z"
+        fill="#7c8798"
+      />
+      <!-- Center shield -->
+      <path d="M-9 -6 H9 V10 C9 16, 4 19, 0 21 C-4 19, -9 16, -9 10 Z" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+      <!-- Golden caduceus & crossed keys -->
+      <path d="M-24 20 L22 -18" stroke="#eab308" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M-22 -18 L24 20" stroke="#eab308" stroke-width="4.5" stroke-linecap="round"/>
+      <circle cx="-24" cy="20" r="6" stroke="#eab308" stroke-width="3.5" fill="#ffffff"/>
+      <circle cx="24" cy="20" r="6" stroke="#eab308" stroke-width="3.5" fill="#ffffff"/>
+    </g>
+    <!-- Large legible 2-line FNS text -->
+    <text
+      x="136"
+      y="64"
+      font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+      font-weight="900"
+      font-size="44"
+      letter-spacing="1"
+      fill="#005596"
+    >ФНС</text>
+    <text
+      x="136"
+      y="100"
+      font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+      font-weight="800"
+      font-size="25"
+      letter-spacing="0.5"
+      fill="#374151"
+    >НАЛОГОВАЯ</text>
+  </g>
+</svg>

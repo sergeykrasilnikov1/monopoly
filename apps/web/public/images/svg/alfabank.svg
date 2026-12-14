@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 321 223" fill="none">
+  <g transform="rotate(-90 160.5 111.5) translate(49, -49)">
+    <!-- Classic Alfa-Bank A + bottom bar -->
+    <path
+      d="M111.5 20 C123 20, 130 27, 135 42 L190 198 H151 L139 162 H84 L72 198 H33 L88 42 C93 27, 100 20, 111.5 20 Z M111.5 64 L93 128 H130 L111.5 64 Z"
+      fill="#ef3124"
+    />
+    <rect x="26" y="236" width="171" height="34" fill="#ef3124"/>
+  </g>
+</svg>

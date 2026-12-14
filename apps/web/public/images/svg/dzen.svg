@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 404 156" fill="none">
+  <!-- Dzen 4-quadrant black spark circle -->
+  <g transform="translate(76, 78)">
+    <path d="M-4 -58 A58 58 0 0 0 -58 -4 C-24 -4, -4 -24, -4 -58 Z" fill="#111111"/>
+    <path d="M4 -58 A58 58 0 0 1 58 -4 C24 -4, 4 -24, 4 -58 Z" fill="#111111"/>
+    <path d="M-4 58 A58 58 0 0 1 -58 4 C-24 4, -4 24, -4 58 Z" fill="#111111"/>
+    <path d="M4 58 A58 58 0 0 0 58 4 C24 4, 4 24, 4 58 Z" fill="#111111"/>
+  </g>
+  <!-- Bold Дзен -->
+  <text
+    x="154"
+    y="114"
+    font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+    font-weight="800"
+    font-size="92"
+    fill="#111111"
+  >Дзен</text>
+</svg>

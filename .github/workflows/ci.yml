@@ -1,0 +1,49 @@
+name: Test and Docker deployment check
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      COMPOSE_PROFILES: proxy
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - name: Build and start the Compose stack
+        run: |
+          sh -n deploy.sh
+          cp .env.example .env
+          docker compose config --quiet
+          docker compose up --build -d --wait --wait-timeout 180
+          docker compose exec -T proxy caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
+      - name: Check SPA, static files, API and WebSocket proxy
+        run: |
+          curl --fail --retry 5 --retry-connrefused --retry-delay 2 http://127.0.0.1/
+          curl --fail http://127.0.0.1/images/svg/default-avatar.svg | grep -q '<svg'
+          curl --fail http://127.0.0.1/api/auth/me | grep -q '"user":null'
+          node --input-type=module <<'JS'
+          const socket = new WebSocket("ws://127.0.0.1/ws/lobby");
+          const timer = setTimeout(() => process.exit(1), 5000);
+          socket.onclose = ({ code }) => {
+            clearTimeout(timer);
+            process.exitCode = code === 4403 ? 0 : 1;
+          };
+          JS
+      - if: failure()
+        run: docker compose logs --no-color --tail=100
+      - if: always()
+        run: docker compose down

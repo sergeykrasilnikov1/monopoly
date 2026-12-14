@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 328 404" fill="none">
+  <!-- Waving Russian tricolor flag -->
+  <g>
+    <path d="M44 90 C92 50, 148 28, 194 36 L186 58 C144 50, 94 68, 36 106 Z" fill="#ffffff" stroke="#1e40af" stroke-width="4"/>
+    <path d="M36 106 C94 68, 144 50, 186 58 L178 86 C138 78, 86 98, 28 132 Z" fill="#00a0e3"/>
+    <path d="M28 132 C86 98, 138 78, 178 86 L168 118 C128 110, 74 128, 20 156 Z" fill="#e31e24"/>
+    <path d="M188 54 C244 48, 294 64, 304 114 L298 134 C284 92, 240 76, 180 82 Z" fill="#ffffff" stroke="#1e40af" stroke-width="4"/>
+    <path d="M180 82 C240 76, 284 92, 298 134 C306 160, 304 184, 292 204 C294 166, 266 122, 172 114 Z" fill="#00a0e3"/>
+    <path d="M172 114 C258 122, 292 162, 292 204 C288 228, 276 244, 256 254 C276 226, 272 164, 152 146 Z" fill="#e31e24"/>
+  </g>
+  <!-- Walking blue bear -->
+  <path
+    d="M66 266 C58 242, 62 214, 72 200 C62 184, 72 152, 114 152 C142 152, 162 158, 176 164 L182 154 C202 158, 222 168, 232 174 C240 168, 248 172, 248 180 L276 190 C280 198, 270 212, 252 218 L244 224 C232 228, 218 226, 212 222 L238 266 H204 L184 234 L168 266 H134 L142 224 L118 224 L132 266 H98 L82 232 L80 266 Z"
+    fill="#1d4496"
+  />
+  <!-- White interior highlights on bear -->
+  <path
+    d="M84 196 C84 174, 102 166, 126 168 C154 170, 174 176, 188 172 C206 176, 224 184, 238 186 C234 196, 222 202, 206 202 C188 202, 174 212, 166 234 C162 214, 148 204, 130 206 C112 208, 96 208, 84 196 Z"
+    fill="#ffffff"
+  />
+  <!-- Bold blue 2-line ЕДИНАЯ / РОССИЯ -->
+  <text
+    x="164"
+    y="328"
+    text-anchor="middle"
+    font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+    font-weight="900"
+    font-size="56"
+    letter-spacing="1"
+    fill="#1d4496"
+  >ЕДИНАЯ</text>
+  <text
+    x="164"
+    y="386"
+    text-anchor="middle"
+    font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+    font-weight="900"
+    font-size="56"
+    letter-spacing="1"
+    fill="#1d4496"
+  >РОССИЯ</text>
+</svg>

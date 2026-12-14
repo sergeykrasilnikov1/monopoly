@@ -19,26 +19,16 @@ if [ ! -f .env ]; then
         localhost|127.0.0.1)
             site_address=:80
             site_origin=http://$site_host
-            secure_cookies=0
             ;;
         *)
             site_address=$site_host
             site_origin=https://$site_host
-            secure_cookies=1
             ;;
     esac
-    secret=$(od -An -N32 -tx1 /dev/urandom | tr -d ' \n')
-    if [ ${#secret} -ne 64 ]; then
-        echo "Failed to generate the Django secret." >&2
-        exit 1
-    fi
     umask 077
     cat > .env <<EOF
-DJANGO_SECRET_KEY=$secret
 SITE_ADDRESS=$site_address
-DJANGO_ALLOWED_HOSTS=$site_host
-DJANGO_CSRF_TRUSTED_ORIGINS=$site_origin
-DJANGO_SECURE_COOKIES=$secure_cookies
+PUBLIC_ORIGIN=$site_origin
 EOF
     echo "Created .env. Keep this file when updating the server."
 elif [ "$#" -gt 0 ]; then
@@ -46,6 +36,7 @@ elif [ "$#" -gt 0 ]; then
     exit 1
 fi
 
+export COMPOSE_PROFILES=proxy
 docker compose config --quiet
 docker compose up --build -d --wait --wait-timeout 180
 docker compose ps

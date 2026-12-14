@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 184" fill="none">
+  <!-- Detailed Baltika crest -->
+  <g transform="translate(160, 62)">
+    <!-- Imperial crown -->
+    <path d="M-18 -38 C-24 -52, -10 -56, 0 -47 C10 -56, 24 -52, 18 -38 Z" fill="#d92b2b" stroke="#7c5d2a" stroke-width="2.5"/>
+    <rect x="-15" y="-40" width="30" height="6" rx="2" fill="#f3e5b5" stroke="#7c5d2a" stroke-width="2"/>
+    <line x1="0" y1="-58" x2="0" y2="-46" stroke="#7c5d2a" stroke-width="2.8" stroke-linecap="round"/>
+    <line x1="-6" y1="-53" x2="6" y2="-53" stroke="#7c5d2a" stroke-width="2.8" stroke-linecap="round"/>
+
+    <!-- Detailed hops & oak leaves left & right -->
+    <g fill="#a48447" stroke="#2d200d" stroke-width="2" stroke-linejoin="round">
+      <path d="M-28 -18 L-48 -36 L-56 -22 L-68 -24 L-64 -6 L-76 2 L-62 14 L-66 26 L-44 26 L-28 16 Z"/>
+      <path d="M28 -18 L48 -36 L56 -22 L68 -24 L64 -6 L76 2 L62 14 L66 26 L44 26 L28 16 Z"/>
+    </g>
+    <!-- White motto ribbons -->
+    <path d="M-82 14 C-64 4, -44 2, -26 8 L-26 24 C-44 18, -62 20, -76 32 L-72 22 Z" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+    <path d="M82 14 C64 4, 44 2, 26 8 L26 24 C44 18, 62 20, 76 32 L72 22 Z" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+    <text x="-53" y="18" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="7.5" fill="#1e293b" transform="rotate(-12 -53 18)">ОСНОВАНА</text>
+    <text x="53" y="18" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="7.5" fill="#1e293b" transform="rotate(12 53 18)">В 1990 Г.</text>
+
+    <!-- Double-ring medallion -->
+    <circle cx="0" cy="0" r="34" fill="#ffffff" stroke="#7c5d2a" stroke-width="4"/>
+    <circle cx="0" cy="0" r="30" stroke="#1e293b" stroke-width="1"/>
+    <circle cx="0" cy="0" r="22" fill="#004a99" stroke="#7c5d2a" stroke-width="2"/>
+    <!-- 3 crisp white waves with gold shadow inside medallion -->
+    <path d="M-14 -7 Q-5 -13 4 -7 T15 -7" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M-15 1 Q-5 -5 4 1 T15 1" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M-14 9 Q-5 3 4 9 T14 9" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
+  </g>
+
+  <!-- 3 signature Baltika waves left of wordmark -->
+  <g stroke-linecap="round">
+    <path d="M12 128 Q30 118 46 128 T68 126" stroke="#a48447" stroke-width="7"/>
+    <path d="M12 126 Q30 116 46 126 T68 124" stroke="#004a99" stroke-width="5.5"/>
+    <path d="M10 144 Q30 134 46 144 T66 142" stroke="#a48447" stroke-width="7"/>
+    <path d="M10 142 Q30 132 46 142 T66 140" stroke="#004a99" stroke-width="5.5"/>
+    <path d="M8 160 Q30 150 46 160 T64 158" stroke="#a48447" stroke-width="7"/>
+    <path d="M8 158 Q30 148 46 158 T64 156" stroke="#004a99" stroke-width="5.5"/>
+  </g>
+  <!-- Large bold italic serif blue БАЛТИКА with gold drop-outline -->
+  <text
+    x="192"
+    y="162"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-style="italic"
+    font-weight="900"
+    font-size="48"
+    letter-spacing="1.5"
+    fill="#a48447"
+    transform="translate(2, 2)"
+  >БАЛТИКА</text>
+  <text
+    x="192"
+    y="162"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-style="italic"
+    font-weight="900"
+    font-size="48"
+    letter-spacing="1.5"
+    fill="#004a99"
+  >БАЛТИКА</text>
+</svg>

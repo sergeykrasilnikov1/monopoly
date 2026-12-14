@@ -1,0 +1,35 @@
+{
+  "name": "govnopoly-v2",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build:libs": "tsc -b packages/engine",
+    "predev": "npm run build:libs",
+    "dev": "concurrently -k -n libs,worker,server,web -c yellow,blue,cyan,green \"tsc -b packages/engine --watch\" \"npm run postbuild:libs -- --watch=forever\" \"npm run dev -w @govnopoly/server\" \"npm run dev -w @govnopoly/web\"",
+    "build": "npm run build:libs && npm run build -w @govnopoly/server && npm run build -w @govnopoly/web",
+    "pretest": "npm run build:libs",
+    "test": "vitest run",
+    "pretest:watch": "npm run build:libs",
+    "test:watch": "vitest",
+    "typecheck": "npm run build:libs && npm run typecheck -w @govnopoly/server -w @govnopoly/web && tsc -p tsconfig.e2e.json",
+    "start": "npm run start -w @govnopoly/server",
+    "postbuild:libs": "esbuild packages/engine/src/laws/worker.ts --bundle --platform=node --format=esm --outfile=packages/engine/dist/worker.mjs",
+    "bench:laws": "npm run build:libs && npm run build -w @govnopoly/server && node --env-file-if-exists=.env scripts/bench-laws.mjs",
+    "replay": "npm run build:libs && node --env-file-if-exists=.env scripts/replay-room.mjs",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "concurrently": "^9.1.2",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^4.1.12"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

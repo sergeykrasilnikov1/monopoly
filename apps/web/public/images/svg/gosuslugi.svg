@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 318" fill="none">
+  <defs>
+    <linearGradient id="gosFrame" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0d63b8"/>
+      <stop offset="52%" stop-color="#0d63b8"/>
+      <stop offset="68%" stop-color="#ee3f58"/>
+      <stop offset="100%" stop-color="#ee3f58"/>
+    </linearGradient>
+  </defs>
+  <!-- Open rounded hexagon frame -->
+  <path
+    d="M36 82 L120 32 C136 22, 156 22, 172 32 L242 74 C258 84, 268 102, 268 120 V198 C268 216, 258 234, 242 244 L172 286 C156 296, 136 296, 120 286 L36 236"
+    stroke="url(#gosFrame)"
+    stroke-width="18"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    fill="none"
+  />
+  <!-- Blue гос + Red услуги -->
+  <text
+    x="14"
+    y="146"
+    font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+    font-weight="900"
+    font-size="72"
+    fill="#0d63b8"
+  >гос</text>
+  <text
+    x="14"
+    y="206"
+    font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+    font-weight="700"
+    font-size="68"
+    fill="#ee3f58"
+  >услуги</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 154 404" fill="none">
+  <g transform="rotate(-90 77 202) translate(-125, 125)">
+    <!-- Bold red italic Теремок -->
+    <text
+      x="198"
+      y="84"
+      text-anchor="middle"
+      font-family="Georgia, 'Times New Roman', serif"
+      font-style="italic"
+      font-weight="900"
+      font-size="78"
+      fill="#c81018"
+    >Теремок</text>
+    <!-- Red Вкусно. -->
+    <text
+      x="208"
+      y="128"
+      text-anchor="middle"
+      font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+      font-weight="700"
+      font-size="30"
+      letter-spacing="1"
+      fill="#c81018"
+    >Вкусно.</text>
+  </g>
+</svg>

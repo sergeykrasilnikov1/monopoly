@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 380" fill="none">
+  <g transform="rotate(-90 52 190) translate(-138, 138)">
+    <!-- Authentic Rossiya Airlines red stylized R / wing-tail mark -->
+    <path
+      d="M10 34 C24 34, 34 38, 42 46 L42 36 C56 32, 70 38, 76 50 L62 56 C58 46, 48 44, 42 52 V76 L58 76 C68 62, 74 44, 78 24 C86 38, 86 64, 68 84 H18 L24 72 H32 V52 C24 44, 16 42, 10 42 Z"
+      fill="#dc143c"
+    />
+    <!-- Bold red РОССИЯ wordmark -->
+    <text
+      x="104"
+      y="74"
+      font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+      font-weight="800"
+      font-size="54"
+      letter-spacing="4"
+      fill="#dc143c"
+    >РОССИЯ</text>
+  </g>
+</svg>
